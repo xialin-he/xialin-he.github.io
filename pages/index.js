@@ -61,6 +61,17 @@ const SocialButton = ({ icon, href, label, colorScheme = 'teal' }) => (
 // ===== PUBLICATION DATA =====
 const leadAuthorPubs = [
   {
+    title: 'Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities',
+    authors: '<strong>Xialin He</strong>, Runpei Dong, Wentao Ni, Saurabh Gupta, Ruihan Yang, C. Karen Liu',
+    venue: 'arXiv2026',
+    thumbnail: '/images/thumbnails/matcha.gif',
+    links: {
+      arxiv: 'https://arxiv.org/abs/2612.22832',
+      website: 'https://matcha-humanoid.github.io/'
+    },
+    description: 'MATCHA, a scheduler that takes the best of existing pretrained motion trackers: from objective weights stated by a user or an LLM agent, it learns which frozen tracker to run and where in the reference to start, rewinding it when the robot lags.'
+  },
+  {
     title: 'ULTRA: Unified Multimodal Control for Autonomous Humanoid Whole-Body Loco-Manipulation',
     authors: '<strong>Xialin He</strong>*, Sirui Xu*, Xinyao Li, Runpei Dong, Liuyu Bian, Yu-Xiong Wang, Liang-Yan Gui',
     venue: 'IROS2026 <span style="color:#ff63c3">(Oral)</span>',
