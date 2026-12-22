@@ -146,24 +146,51 @@ body {
   position: absolute;
   z-index: -1;
   right: 0;
-  bottom: 26px;
-  width: min(49vw, 930px);
-  aspect-ratio: 1850 / 508;
-  background-position: right center;
-  background-size: contain;
+  bottom: 32px;
+  width: min(53vw, 930px);
+  aspect-ratio: 1280 / 464;
+  overflow: hidden;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
   mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right, transparent 4%, #000 30%), linear-gradient(to bottom, transparent, #000 22%, #000 87%, transparent);
+  mask-image: linear-gradient(to right, transparent 3%, #000 31%), linear-gradient(to bottom, transparent, #000 19%, #000 90%, transparent);
   mask-composite: intersect;
 }
 .snow-scroll[data-mode="dark"] .scroll-painting {
-  aspect-ratio: 8 / 3;
+  aspect-ratio: 2.55;
   mix-blend-mode: normal;
-  background-size: cover;
-  background-position: center 48%;
-  mask-image: linear-gradient(to right, transparent, #000 32%), linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+  background-position: center 68%;
+  mask-image: linear-gradient(to right, transparent, #000 29%), linear-gradient(to bottom, transparent, #000 15%, #000 94%, transparent);
 }
-.snow-scroll figcaption { display: flex; justify-content: flex-end; padding-block: 2px 8px; }
+.scroll-painting video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.scroll-painting video.has-frame { opacity: 1; }
+.snow-scroll[data-mode="dark"] video { object-position: center 68%; }
+.snow-scroll figcaption { min-height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 9px; padding-bottom: 5px; }
+.landscape-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--muted);
+}
+.landscape-toggle svg { width: 13px; height: 13px; }
+.landscape-toggle:hover { background: var(--tint); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-painting video, .landscape-toggle { display: none; }
+}
 .art-credit {
   gap: 3px;
   color: var(--muted);
@@ -319,10 +346,10 @@ body {
     bottom: auto;
     width: 100%;
     margin-top: 4px;
-    mask-image: linear-gradient(to bottom, transparent, #000 20%);
+    mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 94%, transparent);
   }
   .snow-scroll[data-mode="dark"] .scroll-painting {
-    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 94%, transparent);
   }
   .snow-scroll figcaption { padding-top: 3px; }
   .art-credit { font-size: 11px; }

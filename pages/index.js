@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { FiMail, FiGithub, FiTwitter, FiArrowUpRight } from 'react-icons/fi'
+import { FiMail, FiGithub, FiTwitter } from 'react-icons/fi'
 import { IoSchoolOutline } from 'react-icons/io5'
 import Layout from '../components/layouts/article'
 import PublicationTabs from '../components/publication-tabs'
+import LandscapeScroll from '../components/landscape-scroll'
 import VoxelGeoLoader from '../components/voxel-geo-loader'
 import VisitorTracker from '../components/visitor-tracker'
 
@@ -79,23 +80,6 @@ const socialLinks = [
   { label: 'Twitter', href: 'https://x.com/Xialin_He', Icon: FiTwitter }
 ]
 
-const landscapes = [
-  {
-    mode: 'light',
-    image: '/images/distant-sails.webp',
-    description: 'A few sails emerge from the mist across open water, with distant mountains along the shore.',
-    credit: '《远浦归帆图》传牧谿',
-    source: 'https://commons.wikimedia.org/wiki/File:Returning_Sails_off_Distant_Shore_attributed_to_Muqi_(Kyoto_National_Museum).jpg'
-  },
-  {
-    mode: 'dark',
-    image: '/images/mid-autumn-night.webp',
-    description: 'A pale moon hangs above anchored boats on a blue-black lake framed by distant hills.',
-    credit: '夜色改绘 · 石锐《中秋待月图》',
-    source: 'https://www.clevelandart.org/art/1973.72'
-  }
-]
-
 function Portrait() {
   const [alternate, setAlternate] = useState(false)
   return (
@@ -148,17 +132,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-        {landscapes.map(({ mode, image, description, credit, source }) => (
-          <figure key={mode} className="snow-scroll" data-mode={mode}>
-            <div className="scroll-painting" role="img" aria-label={description}
-              style={{ backgroundImage: `url(${image})` }} />
-            <figcaption className="site-width">
-              <a className="art-credit" lang="zh" href={source} target="_blank" rel="noopener noreferrer">
-                {credit}<FiArrowUpRight aria-hidden="true" />
-              </a>
-            </figcaption>
-          </figure>
-        ))}
+        <LandscapeScroll />
       </section>
 
       <div className="site-width home-content">
