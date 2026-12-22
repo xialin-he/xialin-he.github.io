@@ -79,6 +79,23 @@ const socialLinks = [
   { label: 'Twitter', href: 'https://x.com/Xialin_He', Icon: FiTwitter }
 ]
 
+const landscapes = [
+  {
+    mode: 'light',
+    image: '/images/distant-sails.webp',
+    description: 'A few sails emerge from the mist across open water, with distant mountains along the shore.',
+    credit: '《远浦归帆图》传牧谿',
+    source: 'https://commons.wikimedia.org/wiki/File:Returning_Sails_off_Distant_Shore_attributed_to_Muqi_(Kyoto_National_Museum).jpg'
+  },
+  {
+    mode: 'dark',
+    image: '/images/mid-autumn-night.webp',
+    description: 'A pale moon hangs above anchored boats on a blue-black lake framed by distant hills.',
+    credit: '夜色改绘 · 石锐《中秋待月图》',
+    source: 'https://www.clevelandart.org/art/1973.72'
+  }
+]
+
 function Portrait() {
   const [alternate, setAlternate] = useState(false)
   return (
@@ -131,15 +148,17 @@ export default function Page() {
             </div>
           </div>
         </div>
-        <figure className="snow-scroll">
-          <Image className="scroll-painting" src="/images/distant-sails.webp" width={1850} height={508}
-            alt="A few sails emerge from the mist across open water, with distant mountains along the shore." priority />
-          <figcaption className="site-width">
-            <a className="art-credit" lang="zh" href="https://commons.wikimedia.org/wiki/File:Returning_Sails_off_Distant_Shore_attributed_to_Muqi_(Kyoto_National_Museum).jpg" target="_blank" rel="noopener noreferrer">
-              《远浦归帆图》传牧谿<FiArrowUpRight aria-hidden="true" />
-            </a>
-          </figcaption>
-        </figure>
+        {landscapes.map(({ mode, image, description, credit, source }) => (
+          <figure key={mode} className="snow-scroll" data-mode={mode}>
+            <div className="scroll-painting" role="img" aria-label={description}
+              style={{ backgroundImage: `url(${image})` }} />
+            <figcaption className="site-width">
+              <a className="art-credit" lang="zh" href={source} target="_blank" rel="noopener noreferrer">
+                {credit}<FiArrowUpRight aria-hidden="true" />
+              </a>
+            </figcaption>
+          </figure>
+        ))}
       </section>
 
       <div className="site-width home-content">

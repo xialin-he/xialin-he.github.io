@@ -139,18 +139,30 @@ body {
 .social-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .snow-scroll { margin: 0; }
+.snow-scroll[data-mode="dark"] { display: none; }
+:is(html[data-theme="dark"], .chakra-ui-dark) .snow-scroll[data-mode="light"] { display: none; }
+:is(html[data-theme="dark"], .chakra-ui-dark) .snow-scroll[data-mode="dark"] { display: block; }
 .scroll-painting {
   position: absolute;
   z-index: -1;
   right: 0;
   bottom: 26px;
   width: min(49vw, 930px);
-  height: auto;
+  aspect-ratio: 1850 / 508;
+  background-position: right center;
+  background-size: contain;
+  background-repeat: no-repeat;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to right, transparent 4%, #000 30%), linear-gradient(to bottom, transparent, #000 22%, #000 87%, transparent);
   mask-composite: intersect;
 }
-:is(html[data-theme="dark"], .chakra-ui-dark) .scroll-painting { filter: invert(1); mix-blend-mode: screen; opacity: .72; }
+.snow-scroll[data-mode="dark"] .scroll-painting {
+  aspect-ratio: 8 / 3;
+  mix-blend-mode: normal;
+  background-size: cover;
+  background-position: center 48%;
+  mask-image: linear-gradient(to right, transparent, #000 32%), linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+}
 .snow-scroll figcaption { display: flex; justify-content: flex-end; padding-block: 2px 8px; }
 .art-credit {
   gap: 3px;
@@ -308,6 +320,9 @@ body {
     width: 100%;
     margin-top: 4px;
     mask-image: linear-gradient(to bottom, transparent, #000 20%);
+  }
+  .snow-scroll[data-mode="dark"] .scroll-painting {
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
   }
   .snow-scroll figcaption { padding-top: 3px; }
   .art-credit { font-size: 11px; }
