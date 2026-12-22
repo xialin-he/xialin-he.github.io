@@ -1,28 +1,18 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { IconButton, useColorMode, useColorModeValue } from '@chakra-ui/react'
-import { SunIcon, MoonIcon } from '@chakra-ui/icons'
+import { useColorMode } from '@chakra-ui/react'
+import { FiMoon, FiSun } from 'react-icons/fi'
 
 const ThemeToggleButton = () => {
-  const { toggleColorMode } = useColorMode()
-
+  const { colorMode, toggleColorMode } = useColorMode()
+  const isDark = colorMode === 'dark'
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        style={{ display: 'inline-block' }}
-        key={useColorModeValue('light', 'dark')}
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 20, opacity: 0 }}
-        transition={{ duration: 0.2 }}
-      >
-        <IconButton
-          aria-label="Toggle theme"
-          colorScheme={useColorModeValue('purple', 'orange')}
-          icon={useColorModeValue(<MoonIcon />, <SunIcon />)}
-          onClick={toggleColorMode}
-        />
-      </motion.div>
-    </AnimatePresence>
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label={isDark ? 'Use light theme' : 'Use dark theme'}
+      onClick={toggleColorMode}
+    >
+      {isDark ? <FiSun /> : <FiMoon />}
+    </button>
   )
 }
 

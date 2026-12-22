@@ -1,12 +1,11 @@
 import Layout from '../components/layouts/main'
-import Fonts from '../components/fonts'
+import '../styles/ink.css'
 import { AnimatePresence } from 'framer-motion'
 import Chakra from '../components/chakra'
 
 function Website({ Component, pageProps, router }) {
   return (
     <Chakra>
-      <Fonts />
       <Layout router={router}>
         <AnimatePresence
           mode="wait"

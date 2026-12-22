@@ -25,7 +25,13 @@ const VoxelCat = () => {
     const scW = container.clientWidth
     const scH = container.clientHeight
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    let renderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    } catch {
+      setLoading(false)
+      return
+    }
     renderer.setPixelRatio(window.devicePixelRatio)
     renderer.setSize(scW, scH)
     renderer.outputColorSpace = THREE.SRGBColorSpace

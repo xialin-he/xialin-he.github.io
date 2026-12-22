@@ -1,15 +1,8 @@
-import { Box, Link } from '@chakra-ui/react'
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <Box align="center" opacity={0.4} fontSize="sm" mt={8} mb={4}>
-      &copy; {new Date().getFullYear()} Xialin He. 3D cat model by{' '}
-      <Link href="https://sketchfab.com/DreamNoms" target="_blank">
-        DreamNoms
-      </Link>{' '}
-      (CC-BY-4.0).
-    </Box>
+    <footer className="site-width site-footer">
+      <span>© {new Date().getFullYear()} Xialin He</span>
+      <span>3D cat by <a href="https://sketchfab.com/DreamNoms" target="_blank" rel="noopener noreferrer">DreamNoms</a> (CC BY 4.0)</span>
+    </footer>
   )
 }
-
-export default Footer

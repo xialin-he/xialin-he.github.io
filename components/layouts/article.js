@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import Head from 'next/head'
-import { GridItemStyle } from '../grid-item'
 
 const variants = {
   hidden: { opacity: 0, x: 0, y: 20 },
@@ -12,7 +11,7 @@ const Layout = ({ children, title }) => {
   const t = `${title} - Xialin He`
   return (
     <motion.article
-      initial="hidden"
+      initial={false}
       animate="enter"
       exit="exit"
       variants={variants}
