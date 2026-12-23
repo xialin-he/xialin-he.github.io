@@ -5,10 +5,14 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
 })
 
 export const PublicationCard = ({
-  title, authors, venue, thumbnail, links = {}, description, award, distinction, firstPosted, showDate
+  title, authors, venue, thumbnail, thumbnailVideo, links = {}, description, award, distinction, firstPosted, showDate
 }) => (
   <article className="paper-entry">
-    {thumbnail && (
+    {thumbnailVideo ? (
+      <video className="paper-thumb" poster={thumbnail} muted autoPlay loop playsInline preload="none" loading="lazy" aria-hidden="true">
+        <source src={thumbnailVideo} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+      </video>
+    ) : thumbnail && (
       // eslint-disable-next-line @next/next/no-img-element
       <img className="paper-thumb" src={thumbnail} alt="" loading="lazy" />
     )}
